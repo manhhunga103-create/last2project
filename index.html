@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRUNG VAN SMP - Best Minecraft Server In Vietnam</title>
+    <meta name="description" content="Join TRUNG VAN SMP - The #1 Minecraft Survival Multiplayer Server in Vietnam. Pure survival, player economy, active community. Server IP: thpttrungvan.ddns.net:25565" />
+    <meta name="keywords" content="Minecraft Server, SMP, Vietnam, Survival, Multiplayer, TRUNG VAN SMP" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="staff-server-icon.png" />
+  </head>
+  <body>
+    <!-- Minecraft Background -->
+    <div class="minecraft-bg">
+      <div class="block-pattern"></div>
+      <div class="moon"></div>
+      <div class="stars" id="stars"></div>
+      <div class="landscape" id="landscape"></div>
+    </div>
+
+    <!-- Server Header -->
+    <header class="server-header">
+      <!-- Top Row: Server Info and IP -->
+      <div class="header-top">
+        <div class="server-info">
+          <div class="server-icon" aria-label="TRUNG VAN SMP Server Icon"></div>
+          <div>
+            <h1 class="server-title">TRUNG VAN SMP</h1>
+            <div class="server-ip" onclick="copyIP()" aria-label="Click to copy server IP" title="Click to copy server IP">
+              thpttrungvan.ddns.net:25565
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Rows: Stats and Navigation -->
+      <div class="stats-nav-container">
+        <!-- First Row: Server Stats -->
+        <div class="server-stats">
+          <div class="stat">
+            <span class="stat-value" id="onlinePlayers">247</span>
+            <span>Online Players</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">1.8.9+</span>
+            <span>Minecraft Version</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">24/7</span>
+            <span>Uptime</span>
+          </div>
+        </div>
+
+        <!-- Second Row: Navigation Links -->
+        <div class="nav-links">
+          <a href="index.html" class="nav-link active">🏠 Home</a>
+          <a href="staff.html" class="nav-link">👥 Staff</a>
+          <a href="feedback.html" class="nav-link">💬 Feedback</a>
+          <a href="donate.html" class="nav-link">💰 Donate</a>
+          <div id="profileLink"></div>
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const profileLink = document.getElementById("profileLink");
+          const currentUser =
+            JSON.parse(localStorage.getItem("currentUser")) ||
+            JSON.parse(localStorage.getItem("tvsmp_current_user"));
+
+          if (currentUser && currentUser.username) {
+            const firstLetter = (
+              currentUser.displayName || currentUser.username
+            )
+              .charAt(0)
+              .toUpperCase();
+            const avatarColor = currentUser.avatarColor || "#9fe870";
+
+            profileLink.innerHTML = `
+                <a href="profile.html" class="nav-link" style="display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 24px; height: 24px; border-radius: 50%; background: ${avatarColor}; 
+                          display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                        ${firstLetter}
+                    </span>
+                    Profile
+                </a>
+            `;
+          } else {
+            profileLink.innerHTML = `
+                <a href="login.html" class="nav-link">🔑 Login</a>
+            `;
+          }
+        });
+      </script>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="hero">
+      <h1 class="hero-title">WELCOME TO TRUNG VAN SMP</h1>
+      <p class="hero-subtitle">The Ultimate Minecraft Survival Multiplayer Experience!</p>
+
+      <!-- Quick Links -->
+      <div class="quick-links">
+        <a href="staff.html" class="quick-link" aria-label="View Staff Team">
+          <span class="quick-link-icon">👥</span>
+          <span class="quick-link-title">Staff Team</span>
+          <span class="quick-link-desc">Meet our dedicated staff members</span>
+        </a>
+        <a href="feedback.html" class="quick-link" aria-label="View Player Feedback">
+          <span class="quick-link-icon">💬</span>
+          <span class="quick-link-title">Player Feedback</span>
+          <span class="quick-link-desc">Share your thoughts with us</span>
+        </a>
+        <a href="donate.html" class="quick-link" aria-label="Support Server">
+          <span class="quick-link-icon">💰</span>
+          <span class="quick-link-title">Support Server</span>
+          <span class="quick-link-desc">Help keep the server running</span>
+        </a>
+      </div>
+
+      <!-- Server Features -->
+      <section class="server-features">
+        <article class="feature survival">
+          <div class="feature-icon">⛏️</div>
+          <h3 class="feature-title">Pure Survival</h3>
+          <p class="feature-description">
+            Experience vanilla survival with enhanced gameplay. No pay-to-win,
+            just pure Minecraft fun with a friendly community.
+          </p>
+        </article>
+
+        <article class="feature economy">
+          <div class="feature-icon">💰</div>
+          <h3 class="feature-title">Player Economy</h3>
+          <p class="feature-description">
+            Robust economy system with player-run shops, auctions, and trading.
+            Earn in-game currency through various activities.
+          </p>
+        </article>
+
+        <article class="feature community">
+          <div class="feature-icon">👥</div>
+          <h3 class="feature-title">Active Community</h3>
+          <p class="feature-description">
+            Join our Discord with 5000+ members. Regular events, community
+            builds, and friendly staff always ready to help.
+          </p>
+        </article>
+      </section>
+
+      <!-- Server Rules -->
+      <section class="rules-section">
+        <h2 class="rules-title">📜 SERVER RULES</h2>
+        <div class="rules-grid">
+          <div class="rule">
+            <div class="rule-number">01</div>
+            <p class="rule-text">No griefing or stealing from other players</p>
+          </div>
+          <div class="rule">
+            <div class="rule-number">02</div>
+            <p class="rule-text">Respect all players - no harassment or hate speech</p>
+          </div>
+          <div class="rule">
+            <div class="rule-number">03</div>
+            <p class="rule-text">No cheating, hacking, or exploiting bugs</p>
+          </div>
+          <div class="rule">
+            <div class="rule-number">04</div>
+            <p class="rule-text">Keep chat family-friendly and appropriate</p>
+          </div>
+          <div class="rule">
+            <div class="rule-number">05</div>
+            <p class="rule-text">No advertising other servers</p>
+          </div>
+          <div class="rule">
+            <div class="rule-number">06</div>
+            <p class="rule-text">Listen to staff members and follow their instructions</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Join Section -->
+      <section class="join-section">
+        <h2 class="join-title">JOIN THE ADVENTURE!</h2>
+        <p class="join-instructions">
+          Ready to play on the best Minecraft SMP server? Copy the IP address
+          below and join us today! New players receive a starter kit and welcome gift!
+        </p>
+
+        <div class="join-box">
+          <h3>How to Join:</h3>
+          <ol>
+            <li>Open Minecraft Java Edition (Recommended version 1.21.11)</li>
+            <li>Click "Multiplayer" then "Add Server"</li>
+            <li>Copy the server IP below:</li>
+          </ol>
+
+          <div class="join-ip" onclick="copyIP()" aria-label="Click to copy server IP" title="Click to copy server IP">
+            thpttrungvan.ddns.net:25565
+          </div>
+
+          <p>🎁 First-time joiners get: Starter Kit + 100k VNĐ + Welcome Home!</p>
+
+          <button class="join-button" onclick="joinServer()">COPY IP & JOIN</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3>TRUNG VAN SMP</h3>
+          <p>The #1 Minecraft Survival Server since 2020. Join thousands of players in our amazing community!</p>
+        </div>
+        <div class="social-links-container">
+          <div class="social-links-title">CONNECT WITH US</div>
+          <div class="social-links">
+            <a href="https://discord.gg/2X5KHGr8Ny" class="social-link" target="_blank" rel="noopener noreferrer">
+              <div class="social-icon">D</div>
+            </a>
+            <a href="#" class="social-link" target="_blank" rel="noopener noreferrer">
+              <div class="social-icon">Y</div>
+            </a>
+            <a href="#" class="social-link" target="_blank" rel="noopener noreferrer">
+              <div class="social-icon">T</div>
+            </a>
+            <a href="#" class="social-link" target="_blank" rel="noopener noreferrer">
+              <div class="social-icon">R</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 TRUNG VAN SMP. All rights reserved. Minecraft is a trademark of
+        Mojang Studios. This server is not affiliated with Mojang or Microsoft.
+      </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer"></div>
+
+    <script src="index.js"></script>
+  </body>
+</html>

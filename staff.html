@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Team - TRUNG VAN SMP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="staff.css">
+</head>
+<body>
+    <!-- Minecraft Background -->
+    <div class="minecraft-bg">
+        <div class="block-pattern"></div>
+        <div class="moon"></div>
+        <div class="stars" id="stars"></div>
+        <div class="landscape" id="landscape"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="server-icon"></div>
+            <h1 class="server-title">TRUNG VAN SMP</h1>
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">🏠 Home</a>
+            <a href="staff.html" class="nav-link active">👥 Staff</a>
+            <a href="feedback.html" class="nav-link">💬 Feedback</a>
+            <a href="donate.html" class="nav-link">💰 Donate</a>
+            <div id="profileLink"></div>
+        </div>
+        
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const profileLink = document.getElementById('profileLink');
+                const currentUser = JSON.parse(localStorage.getItem("currentUser")) || 
+                                   JSON.parse(localStorage.getItem("tvsmp_current_user"));
+                
+                if (currentUser && currentUser.username) {
+                    const firstLetter = (currentUser.displayName || currentUser.username).charAt(0).toUpperCase();
+                    const avatarColor = currentUser.avatarColor || '#9fe870';
+                    
+                    profileLink.innerHTML = `
+                        <a href="profile.html" class="nav-link" style="display: flex; align-items: center; gap: 8px;">
+                            <span style="width: 24px; height: 24px; border-radius: 50%; background: ${avatarColor}; 
+                                  display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                                ${firstLetter}
+                            </span>
+                            Profile
+                        </a>
+                    `;
+                } else {
+                    profileLink.innerHTML = `
+                        <a href="login.html" class="nav-link">🔑 Login</a>
+                    `;
+                }
+            });
+        </script>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h1 class="page-title">👥 STAFF TEAM</h1>
+        <p class="page-subtitle">Meet the dedicated team keeping TRUNG VAN SMP running smoothly!</p>
+
+        <!-- Server Status -->
+        <div class="server-status">
+            <div class="status-card">
+                <div class="status-icon">✅</div>
+                <h3>Server Status</h3>
+                <p class="status-text online">ONLINE</p>
+                <p class="status-detail">24/7 Uptime • 36 Players Online</p>
+            </div>
+            
+            <div class="status-card">
+                <div class="status-icon">🛡️</div>
+                <h3>Support Response</h3>
+                <p class="status-text fast">FAST</p>
+                <p class="status-detail">Average Response: 5-10 minutes</p>
+            </div>
+            
+            <div class="status-card">
+                <div class="status-icon">⭐</div>
+                <h3>Team Rating</h3>
+                <p class="status-text excellent">EXCELLENT</p>
+                <p class="status-detail">4.9/5.0 from player reviews</p>
+            </div>
+        </div>
+
+        <!-- Management Team -->
+        <section class="team-section">
+            <h2 class="section-title">👑 MANAGEMENT TEAM</h2>
+            <p class="section-description">Our leadership team oversees all server operations and development.</p>
+            
+            <div class="staff-grid">
+                <!-- Owner -->
+                <div class="staff-card owner">
+                    <div class="staff-header">
+                        <div class="staff-avatar">👑</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">VanTrung</h3>
+                            <p class="staff-rank">OWNER</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Founder and lead developer of TRUNG VAN SMP. Oversees all server operations.</p>
+                        <div class="staff-stats">
+                            <span class="stat">⏰ 3+ Years Experience</span>
+                            <span class="stat">🎮 Master Builder</span>
+                        </div>
+                        <div class="staff-contact">
+                            <span class="contact-info">Discord: @trungowner</span>
+                            <button class="contact-btn" data-discord="@trungowner">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Co-Owner -->
+                <div class="staff-card co-owner">
+                    <div class="staff-header">
+                        <div class="staff-avatar">⚔️</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">MinhChien</h3>
+                            <p class="staff-rank">CO-OWNER</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Manages staff team and community events. Specializes in server economy.</p>
+                        <div class="staff-stats">
+                            <span class="stat">📊 Economy Expert</span>
+                            <span class="stat">🎪 Event Manager</span>
+                        </div>
+                        <div class="staff-contact">
+                            <span class="contact-info">Discord: @minhchien_co</span>
+                            <button class="contact-btn" data-discord="@minhchien_co">Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Head Admin -->
+                <div class="staff-card head-admin">
+                    <div class="staff-header">
+                        <div class="staff-avatar">🎯</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">QuangHuy</h3>
+                            <p class="staff-rank">HEAD ADMIN</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Leads admin team and handles technical support. Plugin configuration expert.</p>
+                        <div class="staff-stats">
+                            <span class="stat">💻 Technical Expert</span>
+                            <span class="stat">🔧 Plugin Master</span>
+                        </div>
+                        <div class="staff-contact">
+                            <span class="contact-info">Discord: @quanghuy_admin</span>
+                            <button class="contact-btn" data-discord="@quanghuy_admin">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Team -->
+        <section class="team-section">
+            <h2 class="section-title">⚡ ADMIN TEAM</h2>
+            <p class="section-description">Our administrators handle day-to-day server management and player support.</p>
+            
+            <div class="staff-grid">
+                <!-- Admin 1 -->
+                <div class="staff-card admin">
+                    <div class="staff-header">
+                        <div class="staff-avatar">🛡️</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">ThanhTung</h3>
+                            <p class="staff-rank">ADMIN</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Security specialist and rule enforcement. Handles ban appeals and investigations.</p>
+                        <div class="staff-stats">
+                            <span class="stat">🕵️ Investigator</span>
+                            <span class="stat">⚖️ Rule Expert</span>
+                        </div>
+                        <div class="staff-contact">
+                            <span class="contact-info">Online: 6PM-11PM Daily</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin 2 -->
+                <div class="staff-card admin">
+                    <div class="staff-header">
+                        <div class="staff-avatar">🎮</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">NgocAnh</h3>
+                            <p class="staff-rank">ADMIN</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Community engagement and player support. Hosts weekly events and tournaments.</p>
+                        <div class="staff-stats">
+                            <span class="stat">🎪 Event Host</span>
+                            <span class="stat">💬 Support Lead</span>
+                        </div>
+                        <div class="staff-contact">
+                            <span class="contact-info">Online: Weekends</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin 3 -->
+                <div class="staff-card admin">
+                    <div class="staff-header">
+                        <div class="staff-avatar">🔧</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">DucManh</h3>
+                            <p class="staff-rank">ADMIN</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Technical support and bug fixes. Maintains server stability and performance.</p>
+                        <div class="staff-stats">
+                            <span class="stat">🔧 Bug Fixer</span>
+                            <span class="stat">⚡ Performance</span>
+                        </div>
+                        <div class="staff-contact">
+                            <span class="contact-info">Online: Weekdays</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Moderator Team -->
+        <section class="team-section">
+            <h2 class="section-title">✨ MODERATOR TEAM</h2>
+            <p class="section-description">Our moderators ensure a friendly and respectful environment for all players.</p>
+            
+            <div class="staff-grid compact">
+                <!-- Moderator 1 -->
+                <div class="staff-card moderator">
+                    <div class="staff-header">
+                        <div class="staff-avatar">😊</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">HoaiThu</h3>
+                            <p class="staff-rank">MODERATOR</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Chat moderation and player assistance. Always friendly and helpful!</p>
+                        <div class="staff-stats">
+                            <span class="stat">Online: Evenings</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moderator 2 -->
+                <div class="staff-card moderator">
+                    <div class="staff-header">
+                        <div class="staff-avatar">🌟</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">TuanAnh</h3>
+                            <p class="staff-rank">MODERATOR</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">New player support and guide. Helps beginners get started on the server.</p>
+                        <div class="staff-stats">
+                            <span class="stat">Online: Afternoons</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moderator 3 -->
+                <div class="staff-card moderator">
+                    <div class="staff-header">
+                        <div class="staff-avatar">🎨</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">MaiPhuong</h3>
+                            <p class="staff-rank">MODERATOR</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Build approval and aesthetic advisor. Helps with community projects.</p>
+                        <div class="staff-stats">
+                            <span class="stat">Online: Weekends</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moderator 4 -->
+                <div class="staff-card moderator">
+                    <div class="staff-header">
+                        <div class="staff-avatar">⚡</div>
+                        <div class="staff-info">
+                            <h3 class="staff-name">VietHung</h3>
+                            <p class="staff-rank">MODERATOR</p>
+                        </div>
+                    </div>
+                    <div class="staff-details">
+                        <p class="staff-desc">Quick response moderator. Handles urgent issues and player disputes.</p>
+                        <div class="staff-stats">
+                            <span class="stat">Online: Late Nights</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Helper Team -->
+        <section class="team-section">
+            <h2 class="section-title">🤝 HELPER TEAM</h2>
+            <p class="section-description">Our helpers are training to become future moderators and admins.</p>
+            
+            <div class="helper-list">
+                <div class="helper-card">
+                    <span class="helper-avatar">🎓</span>
+                    <span class="helper-name">QuocBao</span>
+                    <span class="helper-role">HELPER</span>
+                </div>
+                <div class="helper-card">
+                    <span class="helper-avatar">🎓</span>
+                    <span class="helper-name">ThuyLinh</span>
+                    <span class="helper-role">HELPER</span>
+                </div>
+                <div class="helper-card">
+                    <span class="helper-avatar">🎓</span>
+                    <span class="helper-name">DinhPhuc</span>
+                    <span class="helper-role">HELPER</span>
+                </div>
+                <div class="helper-card">
+                    <span class="helper-avatar">🎓</span>
+                    <span class="helper-name">HongNhung</span>
+                    <span class="helper-role">HELPER</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Staff Applications -->
+        <section class="applications-section">
+            <div class="applications-card">
+                <div class="applications-content">
+                    <h2>💼 JOIN OUR TEAM</h2>
+                    <p>Interested in becoming a staff member? We're always looking for dedicated players to join our team!</p>
+                    <div class="requirements">
+                        <h3>Requirements:</h3>
+                        <ul>
+                            <li>✅ 16+ years old</li>
+                            <li>✅ 3+ months on server</li>
+                            <li>✅ Clean punishment history</li>
+                            <li>✅ Good communication skills</li>
+                            <li>✅ Active player (10+ hours/week)</li>
+                        </ul>
+                    </div>
+                    <div class="applications-buttons">
+                        <a href="https://discord.gg/2X5KHGr8Ny" class="apply-btn discord-btn" target="_blank">
+                            Apply on Discord
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Support -->
+        <section class="contact-section">
+            <h2 class="section-title">📞 CONTACT SUPPORT</h2>
+            <div class="contact-info">
+                <p>Need help? Here's how to reach our staff team:</p>
+                <div class="contact-methods">
+                    <a href="https://discord.gg/2X5KHGr8Ny" class="contact-btn discord-btn" target="_blank">
+                        <span class="contact-icon">💬</span>
+                        Discord Support
+                    </a>
+                    <button class="contact-btn email-btn" id="emailCopyBtn">
+                        <span class="contact-icon">📧</span>
+                        Email Support
+                    </button>
+                </div>
+                <div class="contact-note">
+                    <p>⚠️ <strong>Note:</strong> For urgent issues, please use Discord for fastest response.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>TRUNG VAN SMP</h3>
+                <p>The #1 Minecraft Survival Server in Vietnam</p>
+                <p>Server IP: thpttrungvan.ddns.net:25565</p>
+            </div>
+            
+            <div class="social-links-container">
+                <div class="social-links-title">Follow Us</div>
+                <div class="social-links">
+                    <a href="https://discord.gg/2X5KHGr8Ny" class="social-icon" target="_blank" rel="noopener noreferrer">D</a>
+                    <a href="#" class="social-icon" target="_blank" rel="noopener noreferrer">Y</a>
+                    <a href="#" class="social-icon" target="_blank" rel="noopener noreferrer">T</a>
+                    <a href="#" class="social-icon" target="_blank" rel="noopener noreferrer">R</a>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>© 2026 TRUNG VAN SMP. All rights reserved.</p>
+                <p>Minecraft is a trademark of Mojang Studios.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Player Feedback - TRUNG VAN SMP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="feedback.css" />
+    <link rel="icon" href="staff-server-icon.png" />
+  </head>
+  <body>
+    <!-- Minecraft Background -->
+    <div class="minecraft-bg">
+      <div class="block-pattern"></div>
+      <div class="moon"></div>
+      <div class="stars" id="stars"></div>
+      <div class="landscape" id="landscape"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <a href="index.html" class="logo">
+        <div class="server-icon"></div>
+        <h1 class="server-title">TRUNG VAN SMP</h1>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="staff.html" class="nav-link">👥 Staff</a>
+        <a href="feedback.html" class="nav-link active">💬 Feedback</a>
+        <a href="donate.html" class="nav-link">💰 Donate</a>
+        <div id="profileLink"></div>
+      </div>
+
+      <script>
+        // Add this script to all pages
+        document.addEventListener("DOMContentLoaded", function () {
+          const profileLink = document.getElementById("profileLink");
+          const currentUser =
+            JSON.parse(localStorage.getItem("currentUser")) ||
+            JSON.parse(localStorage.getItem("tvsmp_current_user"));
+
+          if (currentUser && currentUser.username) {
+            const firstLetter = (
+              currentUser.displayName || currentUser.username
+            )
+              .charAt(0)
+              .toUpperCase();
+            const avatarColor = currentUser.avatarColor || "#9fe870";
+
+            profileLink.innerHTML = `
+                <a href="profile.html" class="nav-link" style="display: flex; align-items: center; gap: 8px;">
+                    <span style="width: 24px; height: 24px; border-radius: 50%; background: ${avatarColor}; 
+                          display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                        ${firstLetter}
+                    </span>
+                    Profile
+                </a>
+            `;
+          } else {
+            profileLink.innerHTML = `
+                <a href="login.html" class="nav-link">🔑 Login</a>
+            `;
+          }
+        });
+      </script>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 class="page-title">💬 PLAYER FEEDBACK</h1>
+      <p class="page-subtitle">
+        Share your thoughts and help us improve TRUNG VAN SMP!
+      </p>
+
+      <!-- Feedback Stats -->
+      <div class="feedback-stats">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <h3>Overall Rating</h3>
+          <p class="stat-value">4.8/5.0</p>
+          <p class="stat-detail">Based on 247 reviews</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">👍</div>
+          <h3>Positive Feedback</h3>
+          <p class="stat-value">92%</p>
+          <p class="stat-detail">Players love our server</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <h3>Response Time</h3>
+          <p class="stat-value">2.4 Hours</p>
+          <p class="stat-detail">Average staff response</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🎮</div>
+          <h3>Active Players</h3>
+          <p class="stat-value">1,234+</p>
+          <p class="stat-detail">Monthly active players</p>
+        </div>
+      </div>
+
+      <!-- Submit Feedback Form -->
+      <section class="submit-feedback-section">
+        <div class="feedback-form-container">
+          <h2 class="section-title">📝 SUBMIT YOUR FEEDBACK</h2>
+          <p class="section-description">
+            Your opinion matters! Help us make TRUNG VAN SMP better for
+            everyone.
+          </p>
+
+          <form id="feedbackForm" class="feedback-form">
+            <div class="form-group">
+              <label for="playerName">Minecraft Username *</label>
+              <input
+                type="text"
+                id="playerName"
+                name="playerName"
+                required
+                placeholder="Enter your Minecraft username"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="feedbackType">Feedback Type *</label>
+              <select id="feedbackType" name="feedbackType" required>
+                <option value="">Select a category</option>
+                <option value="compliment">🌟 Compliment</option>
+                <option value="suggestion">💡 Suggestion</option>
+                <option value="bug">🐛 Bug Report</option>
+                <option value="complaint">⚠️ Complaint</option>
+                <option value="staff">🛡️ Staff Feedback</option>
+                <option value="event">🎪 Event Feedback</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="feedbackRating">Rating *</label>
+              <div class="rating-input">
+                <div class="rating-stars" id="ratingStars">
+                  <input type="radio" id="star5" name="rating" value="5" />
+                  <label for="star5" title="Excellent">★</label>
+                  <input type="radio" id="star4" name="rating" value="4" />
+                  <label for="star4" title="Very Good">★</label>
+                  <input type="radio" id="star3" name="rating" value="3" />
+                  <label for="star3" title="Good">★</label>
+                  <input type="radio" id="star2" name="rating" value="2" />
+                  <label for="star2" title="Fair">★</label>
+                  <input type="radio" id="star1" name="rating" value="1" />
+                  <label for="star1" title="Poor">★</label>
+                </div>
+                <div class="rating-labels">
+                  <span>Poor</span>
+                  <span>Fair</span>
+                  <span>Good</span>
+                  <span>Very Good</span>
+                  <span>Excellent</span>
+                </div>
+                <div class="rating-value-display" id="ratingValueDisplay">
+                  No rating selected
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="feedbackTitle">Feedback Title *</label>
+              <input
+                type="text"
+                id="feedbackTitle"
+                name="feedbackTitle"
+                required
+                placeholder="Brief title for your feedback"
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="feedbackMessage">Your Feedback *</label>
+              <textarea
+                id="feedbackMessage"
+                name="feedbackMessage"
+                rows="6"
+                required
+                placeholder="Please provide detailed feedback. Be specific about what you liked, didn't like, or suggestions for improvement."
+                maxlength="1000"
+              ></textarea>
+              <div class="char-counter">
+                <span id="charCount">0</span>/1000 characters
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMethod">Contact Method (Optional)</label>
+              <input
+                type="text"
+                id="contactMethod"
+                name="contactMethod"
+                placeholder="Discord, Email, or In-game (optional)"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> Submit Feedback
+              </button>
+              <button type="reset" class="reset-btn">
+                <i class="fas fa-redo"></i> Reset Form
+              </button>
+            </div>
+
+            <div class="form-note">
+              <p>
+                ⚠️ <strong>Note:</strong> All feedback is reviewed by staff.
+                Please be respectful and constructive in your comments.
+              </p>
+              <p>
+                🔒 <strong>Privacy:</strong> Your username will be displayed
+                with feedback. Contact method is optional and private.
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Recent Feedback -->
+      <section class="recent-feedback-section">
+        <h2 class="section-title">📋 RECENT PLAYER FEEDBACK</h2>
+        <p class="section-description">
+          See what other players are saying about TRUNG VAN SMP
+        </p>
+
+        <div class="feedback-filters">
+          <button class="filter-btn active" data-filter="all">
+            All Feedback
+          </button>
+          <button class="filter-btn" data-filter="compliment">
+            🌟 Compliments
+          </button>
+          <button class="filter-btn" data-filter="suggestion">
+            💡 Suggestions
+          </button>
+          <button class="filter-btn" data-filter="bug">🐛 Bug Reports</button>
+          <button class="filter-btn" data-filter="staff">
+            🛡️ Staff Feedback
+          </button>
+          <button class="filter-btn" data-filter="event">
+            🎪 Event Feedback
+          </button>
+        </div>
+
+        <div class="feedback-list" id="feedbackList">
+          <!-- Feedback cards will be loaded here -->
+        </div>
+
+        <div class="load-more-container">
+          <button class="load-more-btn" id="loadMoreBtn">
+            <i class="fas fa-sync-alt"></i> Load More
+          </button>
+          <div
+            class="loading-indicator"
+            id="loadingIndicator"
+            style="display: none"
+          >
+            <i class="fas fa-spinner fa-spin"></i> Loading...
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback Guidelines -->
+      <section class="guidelines-section">
+        <div class="guidelines-card">
+          <h2 class="section-title">📜 FEEDBACK GUIDELINES</h2>
+          <div class="guidelines-content">
+            <div class="guideline-item">
+              <div class="guideline-icon">✅</div>
+              <div class="guideline-text">
+                <h3>Be Constructive</h3>
+                <p>Provide specific examples and suggestions for improvement</p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-icon">✅</div>
+              <div class="guideline-text">
+                <h3>Be Respectful</h3>
+                <p>
+                  No personal attacks, hate speech, or inappropriate language
+                </p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-icon">✅</div>
+              <div class="guideline-text">
+                <h3>Be Specific</h3>
+                <p>Include details about what you liked or didn't like</p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-icon">✅</div>
+              <div class="guideline-text">
+                <h3>Check First</h3>
+                <p>Make sure your issue hasn't already been reported</p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-icon">❌</div>
+              <div class="guideline-text">
+                <h3>No Spam</h3>
+                <p>Do not submit multiple feedback for the same issue</p>
+              </div>
+            </div>
+            <div class="guideline-item">
+              <div class="guideline-icon">❌</div>
+              <div class="guideline-text">
+                <h3>No False Reports</h3>
+                <p>Do not submit false bug reports or complaints</p>
+              </div>
+            </div>
+          </div>
+          <div class="guidelines-note">
+            <p>
+              ⚠️ <strong>Important:</strong> Violation of guidelines may result
+              in removal of feedback and possible penalties.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3>TRUNG VAN SMP</h3>
+          <p>The #1 Minecraft Survival Server in Vietnam</p>
+          <p>Server IP: thpttrungvan.ddns.net:25565</p>
+          <p>Version: Minecraft 1.16 - 1.20</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html">🏠 Home</a>
+          <a href="staff.html">👥 Staff</a>
+          <a href="login.html">🔑 Login</a>
+          <a href="register.html">📝 Register</a>
+          <a href="donate.html">💰 Donate</a>
+        </div>
+
+        <div class="footer-copyright">
+          <p>© 2026 TRUNG VAN SMP. All rights reserved.</p>
+          <p>Minecraft is a trademark of Mojang Studios.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>✅ Feedback Submitted!</h2>
+          <button class="modal-close" id="closeSuccessModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>Thank You for Your Feedback!</h3>
+          <p>
+            Your feedback has been successfully submitted and will be reviewed
+            by our staff team.
+          </p>
+          <p>
+            We appreciate you taking the time to help us improve TRUNG VAN SMP!
+          </p>
+          <div class="feedback-preview" id="feedbackPreview"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn" id="continueBrowsingBtn">
+            Continue Browsing
+          </button>
+          <button class="modal-btn secondary" id="viewFeedbackBtn">
+            View My Feedback
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer"></div>
+
+    <script src="feedback.js"></script>
+  </body>
+</html>

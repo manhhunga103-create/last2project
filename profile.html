@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - TRUNG VAN SMP</title>
+    
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+
+  <body>
+    <!-- Night Sky Background -->
+    <div id="sky"></div>
+
+    <!-- Header -->
+    <div class="header">
+      <h1>PROFILE</h1>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="staff.html" class="nav-link">👥 Staff</a>
+      <a href="feedback.html" class="nav-link">💬 Feedback</a>
+      <a href="donate.html" class="nav-link">💰 Donate</a>
+      <a href="login.html" class="nav-link">🔑 Login</a>
+    </div>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+      <div id="profileContent">
+        <!-- Profile content will be loaded here by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Avatar Color Picker Modal -->
+    <div class="modal-overlay" id="avatarModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 class="modal-title">Change Avatar Color</h2>
+          <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body">
+          <p style="color: #000000; margin-bottom: 15px">
+            Choose a color for your avatar:
+          </p>
+          <div class="color-picker" id="colorPicker">
+            <!-- Colors will be added by JavaScript -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="profile-btn secondary" onclick="closeModal()">
+            Cancel
+          </button>
+          <button class="profile-btn primary" onclick="saveAvatarColor()">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="profile.js"></script>
+    <script>
+      // Night Sky Effect
+      const sky = document.getElementById("sky");
+      const STAR_COUNT = 200;
+      const stars = [];
+
+      function createStars() {
+        sky.innerHTML = '';
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const star = document.createElement("div");
+          star.className = "star";
+          const x = Math.random() * window.innerWidth;
+          const y = Math.random() * window.innerHeight;
+          const depth = Math.random();
+          star.style.left = x + "px";
+          star.style.top = y + "px";
+          sky.appendChild(star);
+          stars.push({ star, depth });
+        }
+      }
+
+      function handleMouseMove(e) {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        const dx = (e.clientX - cx) / cx;
+        const dy = (e.clientY - cy) / cy;
+
+        stars.forEach((s) => {
+          s.star.style.transform = `translate(${dx * 300 * s.depth}px, ${
+            dy * 300 * s.depth
+          }px)`;
+        });
+      }
+
+      function handleResize() {
+        createStars();
+      }
+
+      // Initialize stars
+      createStars();
+      
+      // Event listeners
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("resize", handleResize);
+
+      // Home title click
+      document.querySelector("h1").onclick = () => {
+        window.location.href = "index.html";
+      };
+
+      // Cleanup function
+      window.addEventListener('beforeunload', () => {
+        window.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("resize", handleResize);
+      });
+    </script>
+  </body>
+</html>

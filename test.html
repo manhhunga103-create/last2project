@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="test.css" />
+  </head>
+  <body>
+    <div id="sky"></div>
+
+    <script>
+      const sky = document.getElementById("sky");
+      const STAR_COUNT = 200;
+      const stars = [];
+
+      // Create stars
+      for (let i = 0; i < STAR_COUNT; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        const depth = Math.random(); // for parallax strength
+
+        star.style.left = x + "px";
+        star.style.top = y + "px";
+
+        sky.appendChild(star);
+
+        stars.push({ star, x, y, depth });
+      }
+
+      // Move stars with cursor
+      window.addEventListener("mousemove", (e) => {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+
+        const dx = (e.clientX - cx) / cx;
+        const dy = (e.clientY - cy) / cy;
+
+        stars.forEach((s) => {
+          const moveX = dx * 400 * s.depth;
+          const moveY = dy * 400 * s.depth;
+          s.star.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+      });
+    </script>
+  </body>
+</html>

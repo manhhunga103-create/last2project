@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - TRUNG VAN SMP</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="register.css" />
+  </head>
+
+  <body>
+    <!-- Night Sky Background -->
+    <div id="sky"></div>
+
+    <!-- Header -->
+    <div class="header">
+      <h2 id="homeTitle">REGISTER</h2>
+    </div>
+
+    <!-- Register Form -->
+    <div class="registerform">
+      <!-- USERNAME -->
+      <div class="usernameform">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          placeholder="Enter your username"
+        />
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="passwordform">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <!-- CAPTCHA -->
+      <div class="captcha">
+        <canvas id="captcha" width="160" height="50"></canvas>
+        <input
+          type="text"
+          id="captchaText"
+          placeholder="Enter CAPTCHA"
+          autocomplete="off"
+        />
+        <button type="button" onclick="drawCaptcha()">↻</button>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="utilities">
+        <button type="button" onclick="register()">Register</button>
+        <button type="button" id="typechange" onclick="changetype()">
+          Show Password
+        </button>
+      </div>
+
+      <!-- Login Link -->
+      <div class="login-link">
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="register.js"></script>
+    <script>
+      // Night Sky Effect
+      const sky = document.getElementById("sky");
+      const STAR_COUNT = 200;
+      const stars = [];
+
+      function createStars() {
+        sky.innerHTML = '';
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const star = document.createElement("div");
+          star.className = "star";
+          const x = Math.random() * window.innerWidth;
+          const y = Math.random() * window.innerHeight;
+          const depth = Math.random();
+          star.style.left = x + "px";
+          star.style.top = y + "px";
+          sky.appendChild(star);
+          stars.push({ star, depth });
+        }
+      }
+
+      function handleMouseMove(e) {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        const dx = (e.clientX - cx) / cx;
+        const dy = (e.clientY - cy) / cy;
+
+        stars.forEach((s) => {
+          s.star.style.transform = `translate(${dx * 300 * s.depth}px, ${
+            dy * 300 * s.depth
+          }px)`;
+        });
+      }
+
+      function handleResize() {
+        createStars();
+      }
+
+      // Initialize stars
+      createStars();
+      
+      // Event listeners
+      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("resize", handleResize);
+
+      // Home title click
+      document.getElementById("homeTitle").onclick = () => {
+        window.location.href = "index.html";
+      };
+
+      // Cleanup function
+      window.addEventListener('beforeunload', () => {
+        window.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("resize", handleResize);
+      });
+    </script>
+  </body>
+</html>
